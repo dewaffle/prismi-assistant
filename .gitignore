@@ -1,0 +1,6 @@
+﻿__pycache__/
+cache/
+.env
+.claude/
+*.v1.md
+.ipynb_checkpoints/

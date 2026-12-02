@@ -1,0 +1,259 @@
+{
+ "chat_completions": {
+  "request": {
+   "model": "MODEL",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Prismi, Prism's AI assistant. Today is 2026-11-30."
+    },
+    {
+     "role": "user",
+     "content": "Grade Example Co: Budget 8, Authority 6, Need 9, Timeline 7."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "grade_lead",
+      "description": "Overall score and grade of a qualified lead from its four BANT scores (P35)",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "company": {
+         "type": "string"
+        },
+        "budget": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "authority": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "need": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "timeline": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        }
+       },
+       "required": [
+        "company",
+        "budget",
+        "authority",
+        "need",
+        "timeline"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "response": {
+   "id": "chatcmpl-1",
+   "object": "chat.completion",
+   "model": "MODEL",
+   "choices": [
+    {
+     "index": 0,
+     "finish_reason": "tool_calls",
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "call_1",
+        "type": "function",
+        "function": {
+         "name": "grade_lead",
+         "arguments": "{\"company\": \"Example Co\", \"budget\": 8, \"authority\": 6, \"need\": 9, \"timeline\": 7}"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 38,
+    "total_tokens": 206
+   }
+  },
+  "tool_result": {
+   "role": "tool",
+   "tool_call_id": "call_1",
+   "content": "{\"overall\": 7.5, \"grade\": \"S\"}"
+  }
+ },
+ "responses": {
+  "request": {
+   "model": "MODEL",
+   "instructions": "You are Prismi, Prism's AI assistant. Today is 2026-11-30.",
+   "input": "Grade Example Co: Budget 8, Authority 6, Need 9, Timeline 7.",
+   "tools": [
+    {
+     "type": "function",
+     "name": "grade_lead",
+     "description": "Overall score and grade of a qualified lead from its four BANT scores (P35)",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "budget": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "authority": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "need": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "timeline": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       }
+      },
+      "required": [
+       "company",
+       "budget",
+       "authority",
+       "need",
+       "timeline"
+      ]
+     }
+    }
+   ]
+  },
+  "response": {
+   "id": "resp_1",
+   "object": "response",
+   "model": "MODEL",
+   "status": "completed",
+   "output": [
+    {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_1",
+     "name": "grade_lead",
+     "arguments": "{\"company\": \"Example Co\", \"budget\": 8, \"authority\": 6, \"need\": 9, \"timeline\": 7}"
+    }
+   ],
+   "usage": {
+    "input_tokens": 168,
+    "output_tokens": 38,
+    "total_tokens": 206
+   }
+  },
+  "tool_result": {
+   "type": "function_call_output",
+   "call_id": "call_1",
+   "output": "{\"overall\": 7.5, \"grade\": \"S\"}"
+  }
+ },
+ "messages": {
+  "request": {
+   "model": "MODEL",
+   "max_tokens": 512,
+   "system": "You are Prismi, Prism's AI assistant. Today is 2026-11-30.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Grade Example Co: Budget 8, Authority 6, Need 9, Timeline 7."
+    }
+   ],
+   "tools": [
+    {
+     "name": "grade_lead",
+     "description": "Overall score and grade of a qualified lead from its four BANT scores (P35)",
+     "input_schema": {
+      "type": "object",
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "budget": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "authority": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "need": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       },
+       "timeline": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       }
+      },
+      "required": [
+       "company",
+       "budget",
+       "authority",
+       "need",
+       "timeline"
+      ]
+     }
+    }
+   ]
+  },
+  "response": {
+   "id": "msg_1",
+   "type": "message",
+   "role": "assistant",
+   "model": "MODEL",
+   "stop_reason": "tool_use",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_1",
+     "name": "grade_lead",
+     "input": {
+      "company": "Example Co",
+      "budget": 8,
+      "authority": 6,
+      "need": 9,
+      "timeline": 7
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 168,
+    "output_tokens": 38
+   }
+  },
+  "tool_result": {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_1",
+     "content": "{\"overall\": 7.5, \"grade\": \"S\"}"
+    }
+   ]
+  }
+ }
+}
